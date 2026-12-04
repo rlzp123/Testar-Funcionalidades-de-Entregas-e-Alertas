@@ -13,6 +13,7 @@ Sprint 3 — módulo demonstrativo de monitoramento de ocorrências operacionais
 - Fluxo de tratamento: assumir alerta, marcar como resolvido e marcar como lido.
 - Histórico mantido na lista após a resolução.
 - Regras de entrega testáveis: em trânsito, risco de atraso, atrasada, entregue no prazo e entregue com atraso.
+- Validação de data prometida e data efetiva de entrega, incluindo conclusão dentro ou fora do prazo.
 - Geração de alerta logístico a partir do status de uma entrega.
 - Layout responsivo para desktop, tablet e celular.
 
@@ -25,7 +26,7 @@ npm install
 npm test
 ```
 
-A suíte cobre renderização dos indicadores, abertura e resolução de alertas, leitura em massa, busca, filtros combinados e regras de classificação de entregas. Para executar em modo de observação: `npm run test:watch`.
+A suíte cobre renderização dos indicadores, abertura e resolução de alertas, leitura em massa, busca, filtros combinados, validação das datas prometida e realizada, classificação do prazo e geração de alertas logísticos. Para executar em modo de observação: `npm run test:watch`.
 
 ## Regras simuladas de entrega
 
