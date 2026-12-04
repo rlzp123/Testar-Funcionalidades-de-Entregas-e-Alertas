@@ -32,6 +32,22 @@ describe('classifyDelivery', () => {
       .toBe(deliveryStatus.LATE_DELIVERED);
   });
 
+  it('rejeita data realizada inválida', () => {
+    expect(() => classifyDelivery(delivery({ deliveredAt: 'data-inválida' }), now))
+      .toThrow('data de entrega realizada é inválida');
+  });
+
+  it('usa a data realizada para definir se a entrega cumpriu o prazo', () => {
+    expect(classifyDelivery(delivery({
+      promisedAt: '2026-12-05T10:00:00',
+      deliveredAt: '2026-12-05T09:30:00',
+    }), now)).toBe(deliveryStatus.ON_TIME);
+    expect(classifyDelivery(delivery({
+      promisedAt: '2026-12-05T10:00:00',
+      deliveredAt: '2026-12-05T10:30:00',
+    }), now)).toBe(deliveryStatus.LATE_DELIVERED);
+  });
+
   it('rejeita data prometida inválida', () => {
     expect(() => classifyDelivery(delivery({ promisedAt: 'data-inválida' }), now))
       .toThrow('data prometida válida');
@@ -46,6 +62,17 @@ describe('getDeliveryAlert', () => {
   it('gera alerta alto para entrega em risco', () => {
     const alert = getDeliveryAlert(delivery({ promisedAt: '2026-12-05T09:00:00' }), now);
     expect(alert).toMatchObject({ id: 'ENTREGA-2048', severity: 'Alto', status: 'Aberto' });
+  });
+
+  it('gera alerta crítico quando uma entrega foi concluída com atraso', () => {
+    const alert = getDeliveryAlert(delivery({
+      promisedAt: '2026-12-05T10:00:00',
+      deliveredAt: '2026-12-05T11:00:00',
+    }), now);
+    expect(alert).toMatchObject({
+      severity: 'Crítico',
+      deliveryStatus: deliveryStatus.LATE_DELIVERED,
+    });
   });
 
   it('gera alerta crítico para entrega atrasada', () => {
